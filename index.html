@@ -317,11 +317,11 @@ function viewAuth(mode) {
     const email = $("#email").value.trim(), password = $("#password").value;
     try {
       const res = signup
-        ? await sb.auth.signUp({ email, password })
+        ? await sb.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + window.location.pathname } })
         : await sb.auth.signInWithPassword({ email, password });
       if (res.error) throw res.error;
       if (signup && !res.data.session) {
-        $("#auth-error").innerHTML = `<div class="notice">Conta criada! Confirme o e-mail que enviamos e depois entre.</div>`;
+        $("#auth-error").innerHTML = `<div class="notice">Conta criada! Abra o e-mail que enviamos, toque no link de confirmação e você volta direto para cá já dentro da sua conta.</div>`;
         btn.disabled = false; btn.textContent = "Começar grátis por 7 dias";
         return;
       }
